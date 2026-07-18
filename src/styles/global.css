@@ -1,0 +1,380 @@
+/* ==========================================================================
+   FUNAVS — Design tokens & base styles (CSS puro, sin frameworks)
+
+   Escala de breakpoints usada en todo el sitio (CSS puro no permite variables
+   dentro de @media, así que estos valores se repiten literalmente en cada
+   archivo — mantenerlos sincronizados si se agrega uno nuevo):
+
+     xs   0px     (base, mobile-first, sin media query)
+     sm   576px   (teléfonos en horizontal / phablets)
+     md   768px   (tablets verticales)
+     lg   992px   (tablets horizontales / laptops pequeños)
+     xl   1200px  (desktop)
+     xxl  1400px  (desktop grande — el contenido ya limita a --container-max)
+   ========================================================================== */
+
+:root {
+  /* Colores de marca */
+  --color-brand-blue: #051145;
+  --color-deep-navy: #051145;
+
+  /* Paleta de superficie */
+  --color-surface: #fbf8fd;
+  --color-surface-bright: #fbf8fd;
+  --color-surface-dim: #dbd9de;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f5f2f8;
+  --color-surface-container: #f0edf2;
+  --color-surface-container-high: #eae7ec;
+  --color-surface-container-highest: #e4e1e7;
+  --color-surface-variant: #e4e1e7;
+  --color-background: #fbf8fd;
+
+  /* Texto sobre superficies */
+  --color-on-surface: #1b1b1f;
+  --color-on-surface-variant: #45464f;
+  --color-on-background: #1b1b1f;
+
+  /* Primario */
+  --color-primary: #000000;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #0a1649;
+  --color-on-primary-container: #7681b9;
+  --color-primary-fixed: #dee1ff;
+  --color-primary-fixed-dim: #b9c3ff;
+  --color-on-primary-fixed: #0a1649;
+  --color-on-primary-fixed-variant: #394377;
+  --color-inverse-primary: #b9c3ff;
+
+  /* Secundario */
+  --color-secondary: #5d5f5f;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #dfe0e0;
+  --color-on-secondary-container: #616363;
+  --color-secondary-fixed: #e2e2e2;
+  --color-secondary-fixed-dim: #c6c6c7;
+  --color-on-secondary-fixed: #1a1c1c;
+  --color-on-secondary-fixed-variant: #454747;
+
+  /* Terciario */
+  --color-tertiary: #000000;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #390c01;
+  --color-on-tertiary-container: #ba715b;
+  --color-tertiary-fixed: #ffdbd0;
+  --color-tertiary-fixed-dim: #ffb59f;
+  --color-on-tertiary-fixed: #390c01;
+  --color-on-tertiary-fixed-variant: #703624;
+
+  /* Error */
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+
+  /* Contorno / inversos */
+  --color-outline: #767680;
+  --color-outline-variant: #c6c5d0;
+  --color-inverse-surface: #303034;
+  --color-inverse-on-surface: #f2f0f5;
+  --color-surface-tint: #515b90;
+
+  /* Radios */
+  --radius-sm: 0.125rem;
+  --radius-lg: 0.25rem;
+  --radius-xl: 0.5rem;
+  --radius-full: 0.75rem;
+
+  /* Espaciado */
+  --space-margin-mobile: 20px;
+  --space-margin-desktop: 40px;
+  --space-stack-sm: 8px;
+  --space-stack-md: 16px;
+  --space-stack-lg: 32px;
+  --space-section-padding: 80px;
+  --space-gutter: 24px;
+  --container-max: 1280px;
+
+  /* Tipografía */
+  --font-base: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --display-lg-size: 32px;
+  --display-lg-leading: 40px;
+  --display-lg-tracking: -0.02em;
+  --display-lg-weight: 700;
+
+  --headline-md-size: 24px;
+  --headline-md-leading: 32px;
+  --headline-md-weight: 600;
+
+  --body-lg-size: 18px;
+  --body-lg-leading: 28px;
+  --body-lg-weight: 400;
+
+  --body-md-size: 16px;
+  --body-md-leading: 24px;
+  --body-md-weight: 400;
+
+  --label-sm-size: 14px;
+  --label-sm-leading: 20px;
+  --label-sm-tracking: 0.01em;
+  --label-sm-weight: 600;
+
+  --caption-size: 12px;
+  --caption-leading: 16px;
+  --caption-weight: 500;
+
+  --shadow-ambient: 0px 4px 20px rgba(5, 17, 69, 0.05);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --display-lg-size: 48px;
+    --display-lg-leading: 56px;
+  }
+}
+
+/* ==========================================================================
+   Reset
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-base);
+  color: var(--color-on-surface);
+  background-color: var(--color-surface);
+  line-height: 1.5;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+/* ==========================================================================
+   Tipografía utilitaria
+   ========================================================================== */
+
+.text-display-lg {
+  font-size: var(--display-lg-size);
+  line-height: var(--display-lg-leading);
+  letter-spacing: var(--display-lg-tracking);
+  font-weight: var(--display-lg-weight);
+}
+
+.text-headline-md {
+  font-size: var(--headline-md-size);
+  line-height: var(--headline-md-leading);
+  font-weight: var(--headline-md-weight);
+}
+
+@media (min-width: 768px) {
+  .text-headline-md {
+    font-size: 32px;
+  }
+}
+
+.text-body-lg {
+  font-size: var(--body-lg-size);
+  line-height: var(--body-lg-leading);
+  font-weight: var(--body-lg-weight);
+}
+
+.text-body-md {
+  font-size: var(--body-md-size);
+  line-height: var(--body-md-leading);
+  font-weight: var(--body-md-weight);
+}
+
+.text-label-sm {
+  font-size: var(--label-sm-size);
+  line-height: var(--label-sm-leading);
+  letter-spacing: var(--label-sm-tracking);
+  font-weight: var(--label-sm-weight);
+}
+
+.text-caption {
+  font-size: var(--caption-size);
+  line-height: var(--caption-leading);
+  font-weight: var(--caption-weight);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   Layout helpers
+   ========================================================================== */
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--space-margin-mobile);
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-inline: var(--space-margin-desktop);
+  }
+}
+
+.section {
+  padding-block: var(--space-section-padding);
+}
+
+/* ==========================================================================
+   Icons (Material Symbols)
+   ========================================================================== */
+
+.icon {
+  font-family: "Material Symbols Outlined";
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: "liga";
+  -webkit-font-smoothing: antialiased;
+  vertical-align: middle;
+}
+
+.icon--fill {
+  font-variation-settings: "FILL" 1;
+}
+
+/* ==========================================================================
+   Botones
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 16px 32px;
+  font-size: var(--label-sm-size);
+  line-height: var(--label-sm-leading);
+  letter-spacing: var(--label-sm-tracking);
+  font-weight: var(--label-sm-weight);
+  transition: background-color 0.2s ease, opacity 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  text-align: center;
+}
+
+.btn--primary {
+  background-color: var(--color-brand-blue);
+  color: var(--color-on-primary);
+}
+
+.btn--primary:hover {
+  background-color: #030a2a;
+}
+
+.btn--outline {
+  background-color: var(--color-surface);
+  color: var(--color-brand-blue);
+  border-color: var(--color-brand-blue);
+}
+
+.btn--outline:hover {
+  background-color: var(--color-surface-container-low);
+}
+
+.btn--link {
+  background: none;
+  padding: 0;
+  color: var(--color-brand-blue);
+  font-weight: 600;
+}
+
+.btn--link:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.btn--block {
+  width: 100%;
+}
+
+/* ==========================================================================
+   Badge / eyebrow
+   ========================================================================== */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface-container-highest);
+  color: var(--color-secondary);
+}
+
+.badge--outline {
+  background-color: var(--color-surface);
+  border: 1px solid rgba(198, 197, 208, 0.5);
+}
+
+/* ==========================================================================
+   Componentes compartidos entre páginas
+
+   El header/nav vive en nav.css y el footer en footer.css (importados por
+   separado desde Layout.astro).
+   ========================================================================== */
+
+.card {
+  background-color: var(--color-surface-container-lowest);
+  border: 1px solid rgba(198, 197, 208, 0.4);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-ambient);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-xl);
+  padding: var(--space-stack-lg);
+}

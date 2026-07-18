@@ -1,0 +1,261 @@
+---
+import Layout from "../layouts/Layout.astro";
+import "../styles/pages/servicios-salud-humana.css";
+
+const labExams = [
+  "Hemograma",
+  "Glucosa",
+  "Hemoglobina Glicosilada",
+  "Prueba de Embarazo",
+  "Fracción Beta de la HCG (Cuantitativa y Cualitativa)",
+  "Parcial de Orina",
+  "Frotis Vaginal",
+  "Urocultivo y Antibiograma",
+  "Pruebas de Función Hepática",
+  "Pruebas de Función Renal",
+  "Otros laboratorios en sangre, heces y fluidos corporales",
+];
+
+const imagingGroups = [
+  {
+    title: "Radiología e Imagen General",
+    text: "Radiología simple y especializada, mamografías bilaterales, osteodensitometría y estudios afines.",
+  },
+  {
+    title: "Ecografías",
+    text: "Abdominales, renales y de vías urinarias, ginecológicas, obstétricas, ecocardiograma fetal, neurosonografía fetal y ecografías doppler a color de miembros inferiores.",
+  },
+  {
+    title: "Tomografías",
+    text: "Tomografías simples y contrastadas, y angiotomografías.",
+  },
+  {
+    title: "Resonancias Magnéticas",
+    text: "Resonancias magnéticas, angioresonancias y artroresonancia.",
+  },
+  {
+    title: "Biopsias Guiadas por Ecografía",
+    text: "Renales, de próstata, mamarias, tiroideas, de pulmón, paratiroides y de masas intraabdominales.",
+  },
+  {
+    title: "Estudios Cardiológicos",
+    text: "Ecocardiograma, electrocardiograma, holter dinámico de 24 horas y monitoreo ambulatorio de presión arterial (MAPA).",
+  },
+  {
+    title: "Endoscopia y Otros",
+    text: "Endoscopias, colonoscopias y mielografías.",
+  },
+];
+
+const specialties = [
+  "Medicina Interna",
+  "Pediatría",
+  "Cirugía General",
+  "Ortopedia",
+  "Otorrinolaringología (ORL)",
+  "Ginecología y Obstetricia",
+  "Perinatología",
+  "Oncología",
+  "Medicina Nuclear",
+  "Gastroenterología",
+  "Neurología",
+  "Psiquiatría",
+  "Dermatología",
+  "Ginecología Oncológica",
+  "Cardiología",
+  "Neumología",
+  "Urología",
+  "Mastología",
+  "Cirugía Plástica",
+  "Reumatología",
+  "Medicina Familiar",
+  "Electrofisiología",
+  "Fisiatría",
+];
+---
+
+<Layout
+  title="Servicios de Salud Humana"
+  description="Conoce nuestros servicios de salud humana: laboratorios clínicos, imagenología, consultas médicas especializadas, odontología y optometría, a través de convenios con instituciones médicas aliadas."
+>
+  <main>
+    <!-- Hero -->
+    <section class="section services-hero">
+      <div class="container services-hero__grid">
+        <div class="services-hero__content">
+          <span class="badge badge--outline text-caption">
+            <span class="icon" aria-hidden="true">medical_services</span>
+            Nuestros Servicios
+          </span>
+          <h1 class="text-display-lg services-hero__title">Servicios de Salud Humana</h1>
+          <p class="text-body-lg services-hero__text">
+            Conoce nuestros servicios de salud orientados al bienestar integral de las personas.
+            Brindamos atención médica de calidad, apoyados por tecnología avanzada y un equipo
+            humano altamente capacitado, siempre con un enfoque compasivo y profesional.
+          </p>
+          <a href="/contacto" class="btn btn--primary services-hero__cta">
+            Solicitar Cita
+            <span class="icon" aria-hidden="true">arrow_forward</span>
+          </a>
+          <p class="text-caption services-hero__note">
+            * Todos nuestros servicios se prestan a través de convenios con instituciones
+            médicas aliadas de primer nivel, garantizando los más altos estándares de calidad y
+            seguridad para nuestros pacientes.
+          </p>
+        </div>
+        <div class="services-hero__media">
+          <img
+            alt="Consultorio médico moderno con un doctor conversando con un paciente en un ambiente cálido y profesional."
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVR8uK5noqOI_McB63oxalSiQVTHHkqnRfsEvOUz4R0prTDg980xcndeLJq352KsNG5V2ia9--bwLChrEryn85IOrXpPwJmTbokuCTDkraOOYsE0HyVaPrlhbN34uCjl9RvLdU_VicpsqtfrnE3zg9qvzhOPXwihk30XWWNi0QZHrgStJD-JQ_rlHTeXuOotJzhnZgU_YpTklxuCeUtdJSgcwjs5APeT0abQCQXbQVYYG34D9Q50lNMA1gvPgyvBP_f_bX9_Mlirs"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Servicios (bento) -->
+    <section class="section services-grid-section">
+      <div class="container">
+        <div class="services-grid-section__intro">
+          <h2 class="text-headline-md">Nuestras Especialidades y Servicios</h2>
+          <p class="text-body-md">Atención integral cubriendo todas las etapas del diagnóstico y tratamiento.</p>
+        </div>
+
+        <div class="services-grid">
+          <div class="services-grid__card services-grid__card--large">
+            <div class="services-grid__card-header">
+              <div class="services-grid__icon">
+                <span class="icon" aria-hidden="true">biotech</span>
+              </div>
+              <div>
+                <h3 class="text-headline-md">Laboratorios Clínicos</h3>
+                <p class="text-body-md">Análisis precisos y oportunos para apoyar diagnósticos médicos.</p>
+              </div>
+            </div>
+            <ul class="services-grid__list">
+              {labExams.map((exam) => (
+                <li>
+                  <span class="icon" aria-hidden="true">check_circle</span>
+                  {exam}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="services-grid__card services-grid__card--highlight">
+            <div>
+              <div class="services-grid__card-header services-grid__card-header--compact">
+                <span class="icon" aria-hidden="true">diversity_1</span>
+                <h3 class="text-headline-md">Programas Sociales</h3>
+              </div>
+              <p class="text-body-md services-grid__desc">
+                Iniciativas dedicadas a facilitar el acceso a servicios de salud para
+                poblaciones en situación de vulnerabilidad.
+              </p>
+              <ul class="services-grid__bullets">
+                <li>
+                  <span class="icon" aria-hidden="true">volunteer_activism</span>
+                  Jornadas de Salud Preventiva
+                </li>
+                <li>
+                  <span class="icon" aria-hidden="true">group</span>
+                  Subsidios para Estudios Diagnósticos
+                </li>
+              </ul>
+            </div>
+            <a href="/contacto" class="btn btn--outline btn--block">Conocer más</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Imagenología -->
+    <section class="section imaging">
+      <div class="container">
+        <div class="imaging__card">
+          <div class="services-grid__card-header">
+            <div class="services-grid__icon">
+              <span class="icon" aria-hidden="true">radiology</span>
+            </div>
+            <div>
+              <h3 class="text-headline-md">Exámenes de Imagenología</h3>
+              <p class="text-body-md">
+                Convenios con centros de diagnóstico por imagen para estudios de alta precisión.
+              </p>
+            </div>
+          </div>
+          <div class="imaging__grid">
+            {imagingGroups.map((group) => (
+              <div class="imaging__item">
+                <h4 class="text-label-sm imaging__item-title">{group.title}</h4>
+                <p class="text-body-md">{group.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Especialidades médicas -->
+    <section class="section specialties">
+      <div class="container">
+        <div class="specialties__card">
+          <div class="services-grid__card-header">
+            <div class="services-grid__icon">
+              <span class="icon" aria-hidden="true">stethoscope</span>
+            </div>
+            <div>
+              <h3 class="text-headline-md">Intermediación en Consultas Médicas Especializadas</h3>
+              <p class="text-body-md">Acceso a un amplio grupo de especialidades a través de nuestros aliados médicos.</p>
+            </div>
+          </div>
+          <ul class="specialties__chips">
+            {specialties.map((specialty) => (
+              <li class="specialties__chip">{specialty}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Odontología y Optometría -->
+    <section class="section dental-optical">
+      <div class="container">
+        <div class="dental-optical__card">
+          <div class="dental-optical__intro">
+            <h3 class="text-headline-md">Convenios de Odontología y Optometría</h3>
+            <p class="text-body-md">
+              También contamos con alianzas para el cuidado de tu salud visual y dental.
+            </p>
+          </div>
+          <div class="dental-optical__grid">
+            <div class="dental-optical__item">
+              <div class="services-grid__icon">
+                <span class="icon" aria-hidden="true">visibility</span>
+              </div>
+              <div>
+                <h4 class="text-label-sm">Optometría</h4>
+                <p class="text-body-md">
+                  Convenios con centros de atención en optometría: examen de agudeza visual,
+                  realización de fórmulas de visión, venta de monturas y más.
+                </p>
+              </div>
+            </div>
+            <div class="dental-optical__item">
+              <div class="services-grid__icon">
+                <span class="icon" aria-hidden="true">dentistry</span>
+              </div>
+              <div>
+                <h4 class="text-label-sm">Odontología</h4>
+                <p class="text-body-md">
+                  Convenios con centros de odontología para el manejo integral de la salud
+                  dental.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
+

@@ -1,0 +1,346 @@
+---
+import Layout from "../layouts/Layout.astro";
+import "../styles/pages/legal.css";
+
+const indice = [
+  { href: "#objeto-servicio", icon: "handshake", label: "Objeto del Servicio" },
+  { href: "#naturaleza-exoneracion", icon: "shield_with_heart", label: "Naturaleza y Exoneración" },
+  { href: "#marco-legal", icon: "balance", label: "Marco Legal" },
+  { href: "#proteccion-datos", icon: "privacy_tip", label: "Protección de Datos" },
+  { href: "#terminos-usuario", icon: "rule", label: "Términos del Usuario" },
+  { href: "#jurisdiccion", icon: "public", label: "Jurisdicción" },
+  { href: "#propiedad-intelectual", icon: "copyright", label: "Propiedad Intelectual" },
+  { href: "#canales-contacto", icon: "contact_support", label: "Canales de Contacto" },
+  { href: "#politica-tratamiento-datos", icon: "policy", label: "Política de Datos (Habeas Data)" },
+];
+---
+
+<Layout
+  title="Legal - Términos y Condiciones"
+  description="Aviso legal, términos y condiciones de servicio y política de tratamiento de datos personales de la Fundación Alianza Vida Sana."
+>
+  <main>
+    <!-- Hero -->
+    <section class="section legal-hero">
+      <div class="container legal-hero__inner">
+        <span class="badge text-caption legal-hero__badge">
+          <span class="icon" aria-hidden="true">gavel</span>
+          Información Oficial
+        </span>
+        <h1 class="text-display-lg legal-hero__title">
+          Aviso Legal, Términos y Condiciones de Servicio
+        </h1>
+        <p class="text-body-lg legal-hero__text">
+          La Fundación Alianza Vida Sana, identificada con NIT XXXXXXXXXX, con domicilio en
+          Barranquilla, Colombia, es una entidad sin ánimo de lucro que actúa como intermediaria
+          para la gestión, promoción y facilitación de servicios de salud humana y veterinaria,
+          mediante convenios con prestadores externos debidamente habilitados. A través de esta
+          declaración legal, se establecen los términos y condiciones de uso de sus servicios,
+          así como las políticas de responsabilidad, protección de datos personales y demás
+          disposiciones legales aplicables.
+        </p>
+      </div>
+    </section>
+
+    <div class="section container legal-layout">
+      <!-- Índice lateral -->
+      <aside class="legal-sidebar">
+        <h3 class="text-caption legal-sidebar__title">Índice</h3>
+        <nav class="legal-sidebar__nav">
+          {indice.map((item) => (
+            <a href={item.href}>
+              <span class="icon" aria-hidden="true">{item.icon}</span>
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      </aside>
+
+      <!-- Contenido legal -->
+      <article class="legal-content">
+        <section class="legal-section" id="objeto-servicio">
+          <div class="legal-section__header">
+            <div class="legal-section__icon">
+              <span class="icon" aria-hidden="true">handshake</span>
+            </div>
+            <h2 class="text-headline-md">Objeto del Servicio</h2>
+          </div>
+          <div class="glass-card text-body-md">
+            <p>
+              La Fundación Alianza Vida Sana tiene como objeto la intermediación entre usuarios
+              y terceros prestadores de servicios de salud y bienestar, sin asumir la ejecución
+              directa de servicios médicos, veterinarios o asistenciales. Facilita el acceso a
+              dichos servicios mediante convenios con profesionales y entidades autorizadas por
+              la normatividad colombiana.
+            </p>
+          </div>
+        </section>
+
+        <section class="legal-section" id="naturaleza-exoneracion">
+          <div class="legal-section__header">
+            <div class="legal-section__icon legal-section__icon--error">
+              <span class="icon" aria-hidden="true">shield_with_heart</span>
+            </div>
+            <h2 class="text-headline-md">Naturaleza del Servicio y Exoneración de Responsabilidad</h2>
+          </div>
+          <div class="legal-alert text-body-md">
+            <p>
+              La Fundación Alianza Vida Sana no es una IPS, clínica, hospital, veterinaria ni
+              laboratorio, y por tanto no realiza diagnósticos, tratamientos, exámenes clínicos
+              ni intervenciones médicas o veterinarias. Su rol es de intermediación entre la
+              comunidad y los prestadores externos autorizados. Por ello, no asume
+              responsabilidad alguna por errores, omisiones, negligencias, complicaciones o
+              resultados derivados de los servicios brindados por dichos terceros. Cualquier
+              reclamación legal, médica, civil o administrativa deberá ser dirigida directamente
+              al profesional o entidad prestadora del servicio contratado.
+            </p>
+          </div>
+        </section>
+
+        <section class="legal-section" id="marco-legal">
+          <div class="legal-section__header">
+            <div class="legal-section__icon">
+              <span class="icon" aria-hidden="true">balance</span>
+            </div>
+            <h2 class="text-headline-md">Marco Legal y Normas Aplicables</h2>
+          </div>
+          <div class="glass-card text-body-md">
+            <p>
+              Este documento se encuentra regulado por el marco legal colombiano vigente,
+              incluyendo la Ley 1751 de 2015, conocida como la Ley Estatutaria de Salud; la
+              Resolución 3100 de 2019, que establece los lineamientos para la habilitación de
+              prestadores de servicios de salud; así como la Ley 1581 de 2012 y el Decreto 1377
+              de 2013, que desarrollan el régimen de Protección de Datos Personales. También se
+              acoge a las disposiciones del Código Civil Colombiano, el Código de Comercio, la
+              Ley 23 de 1982 sobre Propiedad Intelectual y la Ley 1090 de 2006 que regula el
+              ejercicio ético de las profesiones relacionadas.
+            </p>
+          </div>
+        </section>
+
+        <section class="legal-section" id="proteccion-datos">
+          <div class="legal-section__header">
+            <div class="legal-section__icon">
+              <span class="icon" aria-hidden="true">privacy_tip</span>
+            </div>
+            <h2 class="text-headline-md">Política de Protección de Datos Personales</h2>
+          </div>
+          <div class="glass-card text-body-md">
+            <p>
+              La Fundación garantiza la protección y confidencialidad de los datos personales
+              que sean recolectados para la gestión de servicios. Los titulares podrán ejercer
+              sus derechos a conocer, actualizar, rectificar o suprimir sus datos a través del
+              correo institucional. La Fundación actuará como responsable del tratamiento
+              conforme al régimen legal colombiano.
+            </p>
+          </div>
+        </section>
+
+        <section class="legal-section" id="terminos-usuario">
+          <div class="legal-section__header">
+            <div class="legal-section__icon">
+              <span class="icon" aria-hidden="true">rule</span>
+            </div>
+            <h2 class="text-headline-md">Términos y Condiciones del Usuario</h2>
+          </div>
+          <div class="glass-card text-body-md legal-stack">
+            <p>
+              Al utilizar los servicios ofrecidos por la Fundación Alianza Vida Sana, el usuario
+              reconoce y acepta que la Fundación actúa únicamente como intermediaria y no como
+              prestadora directa de servicios médicos, veterinarios o asistenciales. Es
+              responsabilidad del usuario leer y aceptar previamente los términos y condiciones
+              establecidos.
+            </p>
+            <p>
+              El uso de cualquier servicio implica la aceptación expresa de la exoneración de
+              responsabilidad aquí descrita. Asimismo, el acceso a los convenios ofrecidos
+              dependerá de la disponibilidad y condiciones definidas por los terceros aliados.
+            </p>
+            <p>
+              El usuario también acepta que podrá ser contactado posteriormente para fines de
+              seguimiento o mejora de la calidad del servicio recibido.
+            </p>
+          </div>
+        </section>
+
+        <section class="legal-section" id="jurisdiccion">
+          <div class="legal-section__header">
+            <div class="legal-section__icon">
+              <span class="icon" aria-hidden="true">public</span>
+            </div>
+            <h2 class="text-headline-md">Jurisdicción y Competencia</h2>
+          </div>
+          <div class="glass-card text-body-md">
+            <p>
+              Para todos los efectos legales, este documento se somete a las leyes de la
+              República de Colombia. Cualquier controversia será conocida por los jueces
+              competentes del distrito judicial de Barranquilla, renunciando a cualquier otro
+              fuero.
+            </p>
+          </div>
+        </section>
+
+        <section class="legal-section" id="propiedad-intelectual">
+          <div class="legal-section__header">
+            <div class="legal-section__icon">
+              <span class="icon" aria-hidden="true">copyright</span>
+            </div>
+            <h2 class="text-headline-md">Propiedad Intelectual</h2>
+          </div>
+          <div class="glass-card text-body-md">
+            <p>
+              Todos los contenidos institucionales, incluyendo nombre, logotipo, materiales
+              educativos y promocionales, son propiedad de la Fundación y se encuentran
+              protegidos por las leyes de derechos de autor. Está prohibida su reproducción o
+              uso no autorizado.
+            </p>
+          </div>
+        </section>
+
+        <section class="legal-section" id="canales-contacto">
+          <div class="legal-section__header">
+            <div class="legal-section__icon">
+              <span class="icon" aria-hidden="true">contact_support</span>
+            </div>
+            <h2 class="text-headline-md">Canales de Contacto y Consultas</h2>
+          </div>
+          <div class="glass-card text-body-md legal-stack">
+            <p>Los canales oficiales de contacto son:</p>
+            <a class="legal-contact-link" href="mailto:fundacionalianzavidasana@gmail.com">
+              <span class="icon" aria-hidden="true">mail</span>
+              fundacionalianzavidasana@gmail.com
+            </a>
+            <a class="legal-contact-link" href="https://wa.me/573019580079" target="_blank" rel="noopener">
+              <span class="icon" aria-hidden="true">chat</span>
+              WhatsApp: (+57) 301 9580079
+            </a>
+            <a
+              class="legal-contact-link"
+              href="https://www.fundacionalianzavidasana.com"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="icon" aria-hidden="true">language</span>
+              www.fundacionalianzavidasana.com
+            </a>
+            <p>Todo requerimiento legal deberá ser enviado por escrito a los anteriores canales.</p>
+          </div>
+        </section>
+
+        <section class="legal-section" id="politica-tratamiento-datos">
+          <div class="legal-section__header">
+            <div class="legal-section__icon">
+              <span class="icon" aria-hidden="true">policy</span>
+            </div>
+            <h2 class="text-headline-md">Política de Tratamiento de Datos Personales</h2>
+          </div>
+
+          <div class="legal-stack">
+            <div class="glass-card">
+              <h3 class="legal-subheading">Normativa Aplicable</h3>
+              <p class="text-body-md">
+                La presente política ha sido elaborada en cumplimiento de la Ley 1581 de 2012,
+                el Decreto 1377 de 2013 y las demás normas concordantes que regulan la
+                protección de datos personales en Colombia.
+              </p>
+            </div>
+
+            <div class="glass-card">
+              <h3 class="legal-subheading">Finalidad de Tratamiento de Datos</h3>
+              <p class="text-body-md legal-stack-sm">
+                La Fundación Alianza Vida Sana recolecta, almacena, usa y trata datos personales
+                con las siguientes finalidades:
+              </p>
+              <ul class="legal-list text-body-md">
+                <li>Gestionar las solicitudes de donaciones y apoyos.</li>
+                <li>Procesar pagos y transacciones realizadas a través de canales físicos o electrónicos.</li>
+                <li>Gestionar la base de datos de donantes, aliados y beneficiarios.</li>
+                <li>Enviar comunicaciones institucionales, informativas o de agradecimiento.</li>
+                <li>Cumplir obligaciones legales, contractuales y fiscales.</li>
+                <li>Preservar la seguridad de la información y prevenir fraudes.</li>
+              </ul>
+            </div>
+
+            <div class="glass-card">
+              <h3 class="legal-subheading">Tratamiento al Cual Serán Sometidos los Datos</h3>
+              <p class="text-body-md">
+                Los datos personales recolectados podrán ser almacenados en servidores propios o
+                de terceros, ubicados en Colombia o en el exterior, y serán tratados
+                exclusivamente para las finalidades descritas.
+              </p>
+            </div>
+
+            <div class="glass-card">
+              <h3 class="legal-subheading">Derechos del Titular de los Datos</h3>
+              <p class="text-body-md legal-stack-sm">
+                De acuerdo con la ley, los titulares de los datos personales tienen los
+                siguientes derechos:
+              </p>
+              <ul class="legal-list text-body-md">
+                <li>Conocer, actualizar y rectificar sus datos personales.</li>
+                <li>Solicitar prueba de la autorización otorgada para el tratamiento.</li>
+                <li>Ser informado sobre el uso que se ha dado a sus datos.</li>
+                <li>Presentar quejas ante la Superintendencia de Industria y Comercio por infracción a la ley.</li>
+                <li>
+                  Revocar la autorización o solicitar la supresión de sus datos, cuando no
+                  exista una obligación legal o contractual que lo impida.
+                </li>
+              </ul>
+            </div>
+
+            <div class="glass-card">
+              <h3 class="legal-subheading">Mecanismos para Ejercer los Derechos</h3>
+              <p class="text-body-md legal-stack-sm">
+                Los titulares pueden ejercer sus derechos enviando una solicitud escrita al
+                correo electrónico
+                <a class="legal-inline-link" href="mailto:fundacionalianzavidasana@gmail.com">
+                  fundacionalianzavidasana@gmail.com
+                </a>
+                o mediante comunicación escrita dirigida a nuestra sede física, especificando:
+              </p>
+              <ul class="legal-list text-body-md legal-stack-sm">
+                <li>Nombre completo del titular.</li>
+                <li>Descripción clara del derecho que desea ejercer.</li>
+                <li>Dirección física o electrónica para notificaciones.</li>
+                <li>Documentos de soporte.</li>
+              </ul>
+              <p class="text-body-md">
+                La Fundación dará respuesta en un término no mayor a 15 días hábiles, conforme a
+                la ley.
+              </p>
+            </div>
+
+            <div class="glass-card">
+              <h3 class="legal-subheading">Seguridad de la Información</h3>
+              <p class="text-body-md">
+                La Fundación implementa medidas técnicas, humanas y administrativas razonables
+                para proteger los datos personales contra acceso no autorizado, pérdida,
+                alteración o uso indebido.
+              </p>
+            </div>
+
+            <div class="glass-card">
+              <h3 class="legal-subheading">Vigencia de la Política</h3>
+              <p class="text-body-md">
+                La presente política entra en vigencia a partir del 28/05/2025 y podrá ser
+                actualizada en cualquier momento. Toda modificación será publicada oportunamente
+                en la página web oficial.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="legal-acceptance">
+          <p class="text-caption legal-acceptance__eyebrow">Aceptación de Términos</p>
+          <p class="text-body-lg legal-acceptance__text">
+            Al utilizar nuestros canales de contacto, plataformas digitales o solicitar nuestra
+            gestión de intermediación, usted confirma que ha leído, entendido y aceptado
+            íntegramente este Aviso Legal, los Términos y Condiciones, y la Política de
+            Tratamiento de Datos Personales.
+          </p>
+        </section>
+      </article>
+    </div>
+  </main>
+</Layout>
+

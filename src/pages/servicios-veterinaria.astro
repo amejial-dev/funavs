@@ -1,0 +1,162 @@
+---
+import Layout from "../layouts/Layout.astro";
+import "../styles/pages/servicios-veterinaria.css";
+
+const steps = [
+  {
+    icon: "edit_document",
+    title: "1. Solicitud",
+    text: "Completa el formulario en línea con los datos de tu mascota.",
+  },
+  {
+    icon: "fact_check",
+    title: "2. Verificación",
+    text: "Nuestro equipo evalúa la solicitud y verifica disponibilidad.",
+  },
+  {
+    icon: "event_available",
+    title: "3. Confirmación",
+    text: "Recibes la fecha, hora y detalles de la cita agendada.",
+  },
+  {
+    icon: "medical_services",
+    title: "4. Atención",
+    text: "Asiste con tu mascota para recibir la atención profesional.",
+  },
+];
+---
+
+<Layout
+  title="Servicios de Salud Veterinaria"
+  description="Servicios veterinarios integrales: consultas especializadas, imágenes diagnósticas, vacunación, esterilización y jornadas solidarias."
+>
+  <main>
+    <!-- Hero -->
+    <section class="section vet-hero">
+      <div class="container vet-hero__grid">
+        <div class="vet-hero__content">
+          <span class="badge text-caption vet-hero__badge">Nuestros Servicios</span>
+          <h1 class="text-display-lg">Servicios de Salud Veterinaria</h1>
+          <p class="text-body-lg vet-hero__text">
+            Conoce nuestros servicios de salud orientados al bienestar integral de tus mascotas.
+            Contamos con convenios con profesionales de primer nivel para asegurar la mejor
+            atención.
+          </p>
+          <a href="/contacto" class="btn btn--primary vet-hero__cta">Agendar Cita</a>
+        </div>
+        <div class="vet-hero__media">
+          <img
+            alt="Veterinaria examinando a un perro golden retriever en una clínica moderna y luminosa."
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDllRfRxsC_K2hz2bcvUmyk3bmKgGwKCc3NxH2pCsr8I4pj27iMdVNxs8dMTQ1DOR7JasP23kapYuLYq2fm_wraEoTlauBLF8sDMYTohhxQPn9Ht14gulHhtE1003O57xgxIOPCvH7K9n7znZNA99bLarutlnDRfdL7XKpxBLFf1E_xEeOoTgOVlWkp4HsBll6-5TMa6FjR_70dj6dmjoBT-f2WEMK1ogirj7eIJyAgegPVK8cFXtJO_U1_AscI_nbuRIhoQZea6Jo"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Servicios bento -->
+    <section class="section vet-services">
+      <div class="container">
+        <div class="vet-services__intro">
+          <h2 class="text-headline-md">Atención Veterinaria Integral</h2>
+          <p class="text-body-md">
+            Ofrecemos un espectro completo de cuidados para asegurar la salud y longevidad de
+            los animales de compañía.
+          </p>
+        </div>
+
+        <div class="vet-grid">
+          <div class="vet-card vet-card--wide">
+            <div class="vet-card__split">
+              <div class="vet-card__text">
+                <div class="vet-card__icon">
+                  <span class="icon icon--fill" aria-hidden="true">stethoscope</span>
+                </div>
+                <h3 class="text-headline-md">Acceso a Veterinarios Certificados</h3>
+                <p class="text-body-md">
+                  Consultas generales y especializadas con profesionales de alto nivel,
+                  asegurando diagnósticos precisos y tratamientos efectivos para diversas
+                  patologías.
+                </p>
+              </div>
+              <div class="vet-card__media">
+                <img
+                  alt="Manos de un veterinario revisando las patas de un gato en un consultorio blanco y moderno."
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuASg2Z_B_EyeMDQU0tx-lEsDrJ0bZsTcIFGkR9jGrcoYcFKUwj1GZTntctmjljv1_bqaBkS26l0jeJPawSX83XsYWrZ344SwVxk3gWpTrkdCw8ToyfJ7SSCrNGKMYDjr29Wb_GDmL4RPtKePIWd7svbS5C0hv0H-YjIwE7j_PIiHV0qRr0tqFLV8Cbd4WoUSEst5Mhex0pxn-yrYS89ERFoDuA6pg9kYUvkSl8DM_ORllUovjKcJ1Sf5b6XmfhiDvvV5cFxcv2M5jY"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="vet-card">
+            <div class="vet-card__icon">
+              <span class="icon" aria-hidden="true">cardiology</span>
+            </div>
+            <h3 class="text-headline-md">Imágenes Diagnósticas</h3>
+            <p class="text-body-md">
+              Tecnología avanzada incluyendo ecografías y radiografías para evaluaciones
+              internas precisas sin estrés para el paciente.
+            </p>
+          </div>
+
+          <div class="vet-card">
+            <div class="vet-card__icon">
+              <span class="icon" aria-hidden="true">health_and_safety</span>
+            </div>
+            <h3 class="text-headline-md">Vacunación y Esterilización</h3>
+            <p class="text-body-md">
+              Programas preventivos esenciales para el control poblacional y la prevención de
+              enfermedades infecciosas comunes.
+            </p>
+          </div>
+
+          <div class="vet-card vet-card--wide vet-card--solidarity">
+            <div class="vet-card__icon vet-card__icon--large">
+              <span class="icon icon--fill" aria-hidden="true">handshake</span>
+            </div>
+            <div>
+              <h3 class="text-headline-md">Jornadas Solidarias</h3>
+              <p class="text-body-md">
+                Iniciativas comunitarias orientadas a proveer servicios básicos de salud animal
+                a poblaciones vulnerables, fomentando la tenencia responsable.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proceso -->
+    <section class="section vet-process">
+      <div class="container">
+        <div class="vet-process__intro">
+          <span class="text-label-sm vet-process__eyebrow">Solicítalo aquí</span>
+          <h2 class="text-display-lg">¿No sabes cómo solicitar un servicio?</h2>
+        </div>
+        <div class="vet-process__steps">
+          {steps.map((step) => (
+            <div class="vet-step">
+              <div class="vet-step__icon">
+                <span class="icon" aria-hidden="true">{step.icon}</span>
+              </div>
+              <h4 class="vet-step__title">{step.title}</h4>
+              <p class="text-body-md">{step.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA final -->
+    <section class="section vet-cta">
+      <div class="vet-cta__inner">
+        <h2 class="text-display-lg">¿Listo para cuidar la salud de tu mascota?</h2>
+        <p class="text-body-lg">
+          Da el primer paso hacia una vida más sana para tu compañero. Nuestro equipo está listo
+          para ayudar.
+        </p>
+        <a href="/contacto" class="btn btn--primary vet-cta__btn">Solicitar un Servicio</a>
+      </div>
+    </section>
+  </main>
+</Layout>
+

@@ -1,0 +1,338 @@
+  .services-hero {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .services-hero__grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-gutter);
+    align-items: center;
+  }
+
+  .services-hero__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-stack-md);
+    width: 100%;
+  }
+
+  .services-hero__title {
+    color: var(--color-primary);
+  }
+
+  .services-hero__text {
+    color: var(--color-on-surface-variant);
+    max-width: 38rem;
+    margin-top: var(--space-stack-sm);
+  }
+
+  .services-hero__cta {
+    margin-top: var(--space-stack-lg);
+    width: 100%;
+  }
+
+  .services-hero__note {
+    margin-top: var(--space-stack-md);
+    border-left: 2px solid var(--color-primary-fixed-dim);
+    padding-left: 12px;
+    color: var(--color-secondary);
+    text-transform: none;
+  }
+
+  .services-hero__media {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--color-outline-variant);
+  }
+
+  .services-hero__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (min-width: 768px) {
+    .services-hero__grid {
+      flex-direction: row;
+    }
+
+    .services-hero__content,
+    .services-hero__media {
+      width: 50%;
+    }
+
+    .services-hero__cta {
+      width: auto;
+    }
+
+    .services-hero__media {
+      height: 500px;
+    }
+  }
+
+  .services-grid-section__intro {
+    text-align: center;
+    max-width: 50rem;
+    margin: 0 auto var(--space-stack-lg);
+  }
+
+  .services-grid-section__intro h2 {
+    color: var(--color-primary);
+    margin-bottom: var(--space-stack-sm);
+  }
+
+  .services-grid-section__intro p {
+    color: var(--color-on-surface-variant);
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-gutter);
+  }
+
+  @media (min-width: 768px) {
+    .services-grid {
+      grid-template-columns: repeat(12, 1fr);
+    }
+
+    .services-grid__card--large {
+      grid-column: span 8;
+    }
+
+    .services-grid__card--highlight {
+      grid-column: span 4;
+    }
+  }
+
+  .services-grid__card {
+    background-color: var(--color-surface-container-lowest);
+    border: 1px solid var(--color-outline-variant);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    transition: border-color 0.3s ease;
+  }
+
+  .services-grid__card:hover {
+    border-color: var(--color-primary-fixed-dim);
+  }
+
+  .services-grid__card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: var(--space-stack-md);
+  }
+
+  .services-grid__card-header--compact {
+    align-items: center;
+  }
+
+  .services-grid__card-header h3,
+  .services-grid__card-header--compact h3 {
+    color: var(--color-primary);
+  }
+
+  .services-grid__card-header p {
+    color: var(--color-secondary);
+    margin-top: 4px;
+  }
+
+  .services-grid__icon {
+    padding: 12px;
+    background-color: var(--color-surface-container-low);
+    border-radius: var(--radius-lg);
+    color: var(--color-primary);
+    flex-shrink: 0;
+  }
+
+  .services-grid__icon .icon {
+    font-size: 28px;
+  }
+
+  .services-grid__list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: var(--space-stack-lg);
+  }
+
+  @media (min-width: 576px) {
+    .services-grid__list {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .services-grid__list li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-on-surface);
+    border-bottom: 1px solid var(--color-surface-variant);
+    padding-bottom: 8px;
+    font-size: var(--body-md-size);
+  }
+
+  .services-grid__list li .icon {
+    color: var(--color-primary-fixed-dim);
+    font-size: 16px;
+  }
+
+  .services-grid__card--highlight {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .services-grid__card-header--compact .icon {
+    color: var(--color-primary);
+    font-size: 30px;
+  }
+
+  .services-grid__desc {
+    color: var(--color-on-surface-variant);
+    margin-bottom: var(--space-stack-md);
+  }
+
+  .services-grid__bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    color: var(--color-on-surface);
+    font-size: var(--body-md-size);
+  }
+
+  .services-grid__bullets li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .services-grid__bullets .icon {
+    color: var(--color-primary);
+    font-size: 20px;
+    margin-top: 2px;
+  }
+
+  .services-grid__card--highlight > .btn {
+    margin-top: var(--space-stack-lg);
+  }
+
+  .imaging {
+    padding-top: 0;
+  }
+
+  .imaging__card,
+  .specialties__card,
+  .dental-optical__card {
+    background-color: var(--color-surface-container-lowest);
+    border: 1px solid var(--color-outline-variant);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+  }
+
+  .imaging__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-stack-md);
+    margin-top: var(--space-stack-lg);
+  }
+
+  @media (min-width: 576px) {
+    .imaging__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 992px) {
+    .imaging__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .imaging__item {
+    padding: var(--space-stack-md);
+    background-color: var(--color-surface-container-low);
+    border-radius: var(--radius-lg);
+  }
+
+  .imaging__item-title {
+    color: var(--color-primary);
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .imaging__item p {
+    color: var(--color-on-surface-variant);
+  }
+
+  .specialties {
+    padding-top: 0;
+  }
+
+  .specialties__chips {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: var(--space-stack-lg);
+  }
+
+  .specialties__chip {
+    padding: 8px 16px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-surface-container-low);
+    border: 1px solid var(--color-outline-variant);
+    color: var(--color-on-surface);
+    font-size: var(--body-md-size);
+  }
+
+  .dental-optical {
+    padding-top: 0;
+  }
+
+  .dental-optical__intro h3 {
+    color: var(--color-primary);
+    margin-bottom: 8px;
+  }
+
+  .dental-optical__intro p {
+    color: var(--color-on-surface-variant);
+  }
+
+  .dental-optical__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-gutter);
+    margin-top: var(--space-stack-lg);
+  }
+
+  @media (min-width: 768px) {
+    .dental-optical__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .dental-optical__item {
+    display: flex;
+    gap: var(--space-stack-md);
+    padding: var(--space-stack-md);
+    background-color: var(--color-surface-container-low);
+    border-radius: var(--radius-lg);
+  }
+
+  .dental-optical__item h4 {
+    color: var(--color-primary);
+    margin-bottom: 4px;
+  }
+
+  .dental-optical__item p {
+    color: var(--color-on-surface-variant);
+  }

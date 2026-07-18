@@ -1,0 +1,212 @@
+---
+import Layout from "../layouts/Layout.astro";
+import "../styles/pages/nosotros.css";
+
+const valuesIntro =
+  "En la Fundación Alianza Vida Sana, nuestros valores no son solo principios; son la esencia que guía cada decisión, cada alianza y cada acción que emprendemos. Estos valores reflejan nuestro compromiso con una atención ética, humana y solidaria, orientada al bienestar integral de las personas y los animales que servimos.";
+
+const values = [
+  {
+    icon: "handshake",
+    title: "Solidaridad",
+    text: "Creemos firmemente en el poder de ayudarnos unos a otros. La solidaridad es el motor que impulsa nuestras alianzas, nuestros programas y nuestra forma de estar presentes donde más se necesita. Trabajamos para derribar barreras y acercar servicios de salud a quienes han sido históricamente excluidos, porque sabemos que una comunidad solo avanza cuando lo hace unida.",
+  },
+  {
+    icon: "favorite",
+    title: "Amor al Prójimo",
+    text: "Nuestro trabajo nace del amor. Amor por la vida, por los demás, por los animales, y por el servicio. Nos preocupamos genuinamente por quienes atendemos, y lo demostramos a través de acciones compasivas, cercanas y humanas. Cada gestión, cada programa y cada intervención está impregnada de un profundo respeto y afecto por la dignidad de cada ser vivo.",
+  },
+  {
+    icon: "church",
+    title: "Fe y Servicio",
+    text: "Servir es un acto de fe. Confiamos en que cada persona atendida, cada animal cuidado y cada alianza construida es parte de un propósito mayor. Nuestra fe nos inspira a dar lo mejor de nosotros, con esperanza, constancia y entrega. Servimos no por obligación, sino por convicción y vocación.",
+  },
+  {
+    icon: "diversity_3",
+    title: "Compromiso Social",
+    text: "No miramos hacia otro lado frente al sufrimiento o la necesidad. Asumimos con responsabilidad nuestro papel en la transformación social. Por eso intervenimos en territorios vulnerables, diseñamos programas comunitarios y actuamos ante situaciones que comprometan la salud colectiva. Nuestra causa es el bienestar del otro, y nuestra tarea es actuar con eficiencia y propósito.",
+  },
+  {
+    icon: "verified_user",
+    title: "Responsabilidad",
+    text: "Asumimos cada compromiso con integridad, puntualidad y seriedad. Nos responsabilizamos por la calidad de los servicios que facilitamos y por la confianza que la comunidad deposita en nosotros. Cuidamos los recursos, respetamos los convenios y honramos nuestra palabra con hechos.",
+  },
+  {
+    icon: "visibility",
+    title: "Transparencia",
+    text: "Actuamos con claridad, honestidad y rendición de cuentas. Todas nuestras gestiones, convenios y programas se desarrollan con apertura y bajo principios éticos verificables. Nos aseguramos de que cada aliado, colaborador y beneficiario pueda confiar en nuestra labor y en el manejo responsable de la información y los recursos.",
+  },
+  {
+    icon: "balance",
+    title: "Equidad",
+    text: "Luchamos por un acceso justo a los servicios de salud, sin importar la condición económica, social, étnica o cultural de la persona o animal que requiere atención. Promovemos la igualdad de oportunidades, garantizando que todos reciban un trato digno y una respuesta oportuna a sus necesidades.",
+  },
+  {
+    icon: "health_and_safety",
+    title: "Compasión",
+    text: "La sensibilidad frente al dolor ajeno nos impulsa a actuar con ternura, paciencia y comprensión. La compasión guía nuestra atención a personas vulnerables, pacientes con enfermedades crónicas, animales en abandono y comunidades olvidadas. Nos esforzamos por aliviar el sufrimiento y por ser un canal de esperanza.",
+  },
+  {
+    icon: "group_work",
+    title: "Cooperación",
+    text: "Sabemos que los grandes cambios se logran en equipo. Por eso tejemos alianzas con médicos, veterinarios, centros de salud, entidades públicas y privadas, y líderes comunitarios. Fomentamos el trabajo colaborativo porque reconocemos que la salud y el bienestar son responsabilidades compartidas.",
+  },
+  {
+    icon: "workspace_premium",
+    title: "Excelencia",
+    text: "Nos comprometemos con la mejora continua en todos nuestros procesos. Buscamos que cada convenio, servicio o intervención tenga altos estándares de calidad, porque creemos que los sectores más vulnerables también merecen recibir atención de primer nivel, con humanidad, conocimiento y eficiencia.",
+  },
+];
+
+const documents = [
+  { label: "Acta de Constitución", href: "/documentos/acta-constitucion.pdf" },
+  { label: "Certificado de Junta Directiva 2026", href: "/documentos/certificado-junta-directiva-2026.pdf" },
+  { label: "Estatutos de la Fundación", href: "/documentos/estatutos-funavs.pdf" },
+  { label: "Estados Financieros 2025", href: "/documentos/estados-financieros-2025.pdf" },
+  { label: "Acta de Calificación 2026", href: "/documentos/acta-calificacion-2026.pdf" },
+];
+---
+
+<Layout
+  title="Nosotros"
+  description="Conoce la misión, visión, historia y valores de la Fundación Alianza Vida Sana (FUNAVS)."
+>
+  <main>
+    <!-- Hero -->
+    <section class="section about-hero">
+      <div class="container about-hero__grid">
+        <div class="about-hero__content">
+          <span class="badge text-caption">¿Quiénes Somos?</span>
+          <h1 class="text-display-lg about-hero__title">Fundación Alianza Vida Sana (FUNAVS)</h1>
+          <p class="text-body-lg about-hero__text">
+            FUNAVS es una fundación que conecta a la comunidad con servicios de salud humana y
+            veterinaria a bajo costo, mediante alianzas solidarias y programas comunitarios.
+          </p>
+        </div>
+        <div class="about-hero__media">
+          <img
+            alt="Grupo diverso de profesionales médicos y voluntarios comunitarios interactuando con un paciente mayor y un perro sano en un entorno limpio y moderno."
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3vQaL45nmwADH7LV_NeyaWYBIjPMUA8MJq4sGt8uEub8yayBB5nIID0TABvnQkGn8QTuV_IhdlJfU3oTE4PFPcsxX5ujzioxzGmNGw32l4jJTne-yFi-vc0sjWSaTgwQkkcHyuFPFCt4Vih7l_xShuOd3cKxUbtwCfyDPVzErqG9Xv_zHySO_pKRzpxkmCUf77yNd6YgtZScJoa2f0TpCz8g7UJ9MkCW8-9dyrRsuSGHZWp4yLRmT4uDOpmLSSXTl8VOkvMs-Nzg"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Nosotros / Historia -->
+    <section class="section about-history">
+      <div class="container about-history__grid">
+        <div>
+          <h2 class="text-headline-md about-history__heading">Nosotros</h2>
+          <p class="text-body-md about-history__text">
+            Fundación Alianza Vida Sana (FUNAVS) es una organización sin ánimo de lucro que
+            facilita el acceso a servicios de salud humana y veterinaria a bajo costo, a través
+            de alianzas con profesionales y centros médicos. No somos una IPS ni una clínica,
+            sino un puente solidario entre la comunidad y quienes prestan atención médica.
+            Además, implementamos programas comunitarios, jornadas solidarias y contamos con un
+            Comité de Vigilancia Epidemiológica. Promovemos el cuidado, la prevención y la
+            equidad, con empatía, amor y responsabilidad.
+          </p>
+        </div>
+        <div>
+          <h2 class="text-headline-md about-history__heading">Nuestra Historia</h2>
+          <p class="text-body-md about-history__text">
+            La Fundación Alianza Vida Sana nació para ayudar a personas y animales que necesitan
+            acceso a salud digna y asequible. No somos una clínica ni una IPS, sino un puente
+            solidario que conecta a la comunidad con aliados del sector salud.
+          </p>
+          <p class="text-body-md about-history__text">
+            Trabajamos con amor y compromiso, creando alianzas, campañas y programas que
+            benefician especialmente a quienes más lo necesitan.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Misión y Visión -->
+    <section class="section mission-vision">
+      <div class="container mission-vision__grid">
+        <div class="mission-vision__card">
+          <div class="mission-vision__icon">
+            <span class="icon icon--fill" aria-hidden="true">volunteer_activism</span>
+          </div>
+          <h3 class="text-headline-md mission-vision__title">Nuestra Misión</h3>
+          <p class="text-body-md">
+            La Fundación Alianza Vida Sana es una entidad sin ánimo de lucro que articula
+            esfuerzos para facilitar el acceso a servicios médicos, diagnósticos y veterinarios
+            de calidad mediante alianzas con profesionales y centros especializados. A través de
+            convenios con terceros, promovemos una atención integral, accesible y solidaria para
+            personas y animales, priorizando a comunidades en condición de vulnerabilidad.
+            Además, desarrollamos programas de salud pública, bienestar comunitario e
+            intervención social, y contamos con un Comité de Vigilancia Epidemiológica para
+            actuar ante riesgos colectivos, reafirmando nuestro compromiso de sanar con amor,
+            servir con fe y cuidar con propósito.
+          </p>
+        </div>
+        <div class="mission-vision__card">
+          <div class="mission-vision__icon">
+            <span class="icon icon--fill" aria-hidden="true">visibility</span>
+          </div>
+          <h3 class="text-headline-md mission-vision__title">Nuestra Visión</h3>
+          <p class="text-body-md">
+            Para el año 2030, la Fundación Alianza Vida Sana será reconocida a nivel regional
+            como una organización líder en la articulación ética y eficiente de servicios de
+            salud humana y veterinaria, así como en la promoción del bienestar comunitario. Nos
+            proyectamos como una red sólida de aliados y profesionales comprometidos, capaz de
+            responder con sensibilidad, responsabilidad y eficiencia a las necesidades de las
+            poblaciones más vulnerables, contribuyendo a una sociedad más justa, saludable y
+            solidaria.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Valores -->
+    <section class="section values">
+      <div class="container">
+        <div class="values__intro">
+          <h2 class="text-display-lg">Nuestros Valores</h2>
+          <p class="text-body-lg">{valuesIntro}</p>
+        </div>
+        <div class="values__grid">
+          {values.map((value) => (
+            <div class="value-card">
+              <div class="value-card__header">
+                <span class="icon" aria-hidden="true">{value.icon}</span>
+                <span class="text-label-sm">{value.title}</span>
+              </div>
+              <p class="text-body-md">{value.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Documentos institucionales -->
+    <section class="section documents">
+      <div class="container documents__inner">
+        <div class="documents__intro">
+          <h2 class="text-headline-md">Documentos Institucionales</h2>
+          <p class="text-body-md">
+            Consulta nuestra documentación pública en el marco de nuestra política de
+            transparencia.
+          </p>
+        </div>
+        <ul class="documents__list card">
+          {documents.map((doc) => (
+            <li class="documents__item">
+              <div class="documents__label">
+                <span class="icon" aria-hidden="true">description</span>
+                <span class="text-body-md">{doc.label}</span>
+              </div>
+              <a href={doc.href} class="documents__download" target="_blank" rel="noopener" download>
+                <span class="icon" aria-hidden="true">download</span>
+                Descargar
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  </main>
+</Layout>
+

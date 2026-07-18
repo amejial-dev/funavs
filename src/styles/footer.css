@@ -1,0 +1,87 @@
+/* ==========================================================================
+   FUNAVS — Footer
+   ========================================================================== */
+
+.site-footer {
+  background-color: var(--color-brand-blue);
+  color: var(--color-inverse-on-surface);
+}
+
+.site-footer__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-gutter);
+  padding-block: var(--space-section-padding);
+}
+
+@media (min-width: 768px) {
+  .site-footer__grid {
+    grid-template-columns: 1.5fr 1fr 1fr;
+  }
+}
+
+.site-footer__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: var(--headline-md-size);
+  font-weight: 700;
+  margin-bottom: var(--space-stack-md);
+}
+
+.site-footer__logo-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--color-surface-container-lowest);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.site-footer__logo-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.site-footer__desc {
+  color: rgba(242, 240, 245, 0.75);
+  max-width: 32ch;
+}
+
+.site-footer__heading {
+  font-size: var(--label-sm-size);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-stack-md);
+  color: rgba(242, 240, 245, 0.6);
+}
+
+.site-footer__links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.site-footer__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(242, 240, 245, 0.85);
+}
+
+.site-footer__links a:hover {
+  color: var(--color-on-primary);
+  text-decoration: underline;
+}
+
+.site-footer__bottom {
+  border-top: 1px solid rgba(242, 240, 245, 0.15);
+  padding-block: var(--space-stack-lg);
+  text-align: center;
+  color: rgba(242, 240, 245, 0.6);
+  font-size: var(--caption-size);
+}

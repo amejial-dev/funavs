@@ -1,0 +1,194 @@
+---
+import Layout from "../layouts/Layout.astro";
+import "../styles/pages/contacto.css";
+
+const info = [
+  {
+    icon: "mail",
+    label: "Email",
+    value: "fundacionalianzavidasana@gmail.com",
+    href: "mailto:fundacionalianzavidasana@gmail.com",
+  },
+  {
+    icon: "chat",
+    label: "WhatsApp",
+    value: "+57 301 9580079",
+    href: "https://wa.me/573019580079",
+  },
+  {
+    icon: "smartphone",
+    label: "Celular",
+    value: "301 9580079",
+    href: "tel:+573019580079",
+  },
+  {
+    icon: "call",
+    label: "Teléfono Fijo",
+    value: "(605) 312 2573",
+    href: "tel:+576053122573",
+  },
+  {
+    icon: "language",
+    label: "Página Web",
+    value: "www.fundacionalianzavidasana.com",
+    href: "https://www.fundacionalianzavidasana.com",
+  },
+  {
+    icon: "photo_camera",
+    label: "Instagram",
+    value: "@fundacionalianzavidaana",
+    href: "https://www.instagram.com/fundacionalianzavidaana",
+  },
+  {
+    icon: "groups",
+    label: "Facebook",
+    value: "Fund Alianza Vida Sana",
+    href: null,
+  },
+  {
+    icon: "location_on",
+    label: "Ubicación",
+    value: "Barranquilla, Colombia",
+    href: null,
+  },
+];
+
+const values = [
+  { icon: "favorite", title: "Sanar con Amor", text: "Enfoque humano y compasivo en cada interacción." },
+  { icon: "verified_user", title: "Servir con Fe", text: "Compromiso ético y profesional con la comunidad." },
+  { icon: "shield_with_heart", title: "Cuidar con Propósito", text: "Integridad médica para humanos y animales." },
+];
+---
+
+<Layout
+  title="Contacto"
+  description="Contáctanos: envíanos un mensaje o escríbenos por correo y WhatsApp. Estamos aquí para escucharte y brindarte el apoyo que necesitas."
+>
+  <main>
+    <!-- Hero -->
+    <section class="section contact-hero">
+      <div class="container">
+        <div class="contact-hero__inner">
+          <h1 class="text-display-lg">Contáctanos</h1>
+          <p class="text-body-lg contact-hero__text">
+            Estamos aquí para escucharte y brindarte el apoyo que necesitas. Nuestra alianza es
+            por tu bienestar y el de tus seres queridos.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulario + info -->
+    <section class="section contact-main">
+      <div class="container contact-grid">
+        <div class="contact-form card">
+          <h2 class="text-headline-md contact-form__title">Envíanos un mensaje</h2>
+          <form id="contact-form" class="contact-form__fields">
+            <div class="contact-form__row">
+              <div class="contact-form__field">
+                <label class="text-label-sm" for="name">Nombre Completo</label>
+                <input id="name" name="name" type="text" placeholder="Ej. Juan Pérez" required />
+              </div>
+              <div class="contact-form__field">
+                <label class="text-label-sm" for="email">Correo Electrónico</label>
+                <input id="email" name="email" type="email" placeholder="correo@ejemplo.com" required />
+              </div>
+            </div>
+            <div class="contact-form__row">
+              <div class="contact-form__field">
+                <label class="text-label-sm" for="phone">Número de Teléfono</label>
+                <input id="phone" name="phone" type="tel" placeholder="+57 300 0000000" />
+              </div>
+              <div class="contact-form__field">
+                <label class="text-label-sm" for="subject">Asunto</label>
+                <select id="subject" name="subject">
+                  <option value="general">Consulta General</option>
+                  <option value="service">Solicitud de Servicio</option>
+                  <option value="ally">Ser un Aliado</option>
+                  <option value="legal">Legal / Habeas Data</option>
+                </select>
+              </div>
+            </div>
+            <div class="contact-form__field">
+              <label class="text-label-sm" for="message">Mensaje</label>
+              <textarea id="message" name="message" rows="5" placeholder="¿Cómo podemos ayudarte?" required></textarea>
+            </div>
+            <div class="contact-form__actions">
+              <button type="submit" class="btn btn--primary" id="contact-submit">Enviar Mensaje</button>
+              <p class="text-caption contact-form__status" id="contact-status" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
+
+        <div class="contact-sidebar">
+          <div class="card contact-info">
+            <h3 class="text-headline-md contact-info__title">Información</h3>
+            <div class="contact-info__list">
+              {info.map((item) => (
+                <div class="contact-info__item">
+                  <div class="contact-info__icon">
+                    <span class="icon" aria-hidden="true">{item.icon}</span>
+                  </div>
+                  <div>
+                    <p class="text-label-sm contact-info__label">{item.label}</p>
+                    {item.href ? (
+                      <a class="text-body-md contact-info__value" href={item.href} target={item.href.startsWith("http") ? "_blank" : undefined} rel={item.href.startsWith("http") ? "noopener" : undefined}>
+                        {item.value}
+                      </a>
+                    ) : (
+                      <p class="text-body-md contact-info__value">{item.value}</p>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="contact-map">
+            <img
+              alt="Mapa minimalista de Barranquilla, Colombia, con un marcador de ubicación azul marino."
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxM7hfTAeDRBmHtOssVgGVejq1p9ZbCi4EkAOmJ9ChtHx9DSWIjWz4DSG_QBXZqOiPe9036aV8EChR0i3NuON1hrc4SpDiosjA7-urKZ3jSCY_3DBZgwGiWgrx-1mN7hFeei2Lc-u4jJjIY6Vh4vfsT3vvki_g9Lt1uOM6VVhwxalt_naAgk0fgtmAN8XDE1f0w727Dg6euLPLGlF7mbLV4Kut07L0rfA-l87DZmatA_2gnVtSWLQ51rpBmuhM-k6dIvbd09yy0eU"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Valores -->
+    <section class="section contact-values">
+      <div class="container contact-values__grid">
+        {values.map((value) => (
+          <div class="contact-value">
+            <span class="icon contact-value__icon" aria-hidden="true">{value.icon}</span>
+            <h4 class="text-label-sm">{value.title}</h4>
+            <p class="text-caption">{value.text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  </main>
+</Layout>
+
+
+<script>
+  const form = document.getElementById("contact-form") as HTMLFormElement | null;
+  const submitBtn = document.getElementById("contact-submit") as HTMLButtonElement | null;
+  const status = document.getElementById("contact-status");
+
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!submitBtn) return;
+
+    const originalText = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Enviando...";
+    if (status) status.textContent = "";
+
+    setTimeout(() => {
+      if (status) status.textContent = "Gracias por tu mensaje. Nos pondremos en contacto pronto.";
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalText;
+      form.reset();
+    }, 1200);
+  });
+</script>

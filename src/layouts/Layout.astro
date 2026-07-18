@@ -1,0 +1,171 @@
+---
+import "../styles/global.css";
+import "../styles/nav.css";
+import "../styles/footer.css";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const currentPath = Astro.url.pathname;
+
+const isActive = (path: string) =>
+  path === "/" ? currentPath === "/" : currentPath.startsWith(path);
+
+const navLinks = [
+  { href: "/", label: "Inicio" },
+  { href: "/nosotros", label: "Nosotros" },
+];
+
+const trailingLinks = [
+  { href: "/legal", label: "Legal" },
+  { href: "/contacto", label: "Contacto" },
+];
+
+const serviceLinks = [
+  { href: "/servicios-salud-humana", label: "Salud Humana" },
+  { href: "/servicios-veterinaria", label: "Veterinaria" },
+];
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/jpeg" href="/logo.jpeg" />
+    <title>{title} · Fundación Alianza Vida Sana</title>
+    <meta name="description" content={description} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container site-header__bar">
+        <a href="/" class="site-header__logo">
+          <img src="/logo.jpeg" alt="Fundación Alianza Vida Sana" class="site-header__logo-img" />
+        </a>
+
+        <nav class="site-nav" aria-label="Navegación principal">
+          {navLinks.map((link) => (
+            <a href={link.href} aria-current={isActive(link.href) ? "page" : undefined}>
+              {link.label}
+            </a>
+          ))}
+          <div class="site-nav__dropdown">
+            <a
+              href="/servicios-salud-humana"
+              aria-current={
+                serviceLinks.some((l) => isActive(l.href)) ? "page" : undefined
+              }
+            >
+              Servicios
+            </a>
+            <div class="site-nav__dropdown-menu">
+              {serviceLinks.map((link) => (
+                <a href={link.href}>{link.label}</a>
+              ))}
+            </div>
+          </div>
+          {trailingLinks.map((link) => (
+            <a href={link.href} aria-current={isActive(link.href) ? "page" : undefined}>
+              {link.label}
+            </a>
+          ))}
+        </nav>
+
+        <a href="/contacto" class="btn btn--primary site-header__cta">
+          Contáctanos
+        </a>
+
+        <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false">
+          <span class="icon" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <nav class="mobile-nav container" id="mobile-nav" aria-label="Navegación móvil">
+        {navLinks.map((link) => (
+          <a href={link.href}>{link.label}</a>
+        ))}
+        <span class="mobile-nav__group-label">Servicios</span>
+        {serviceLinks.map((link) => (
+          <a href={link.href} class="mobile-nav__sublink">{link.label}</a>
+        ))}
+        {trailingLinks.map((link) => (
+          <a href={link.href}>{link.label}</a>
+        ))}
+      </nav>
+    </header>
+
+    <slot />
+
+    <footer class="site-footer">
+      <div class="container site-footer__grid">
+        <div>
+          <div class="site-footer__brand">
+            <span class="site-footer__logo-badge">
+              <img src="/logo.jpeg" alt="Fundación Alianza Vida Sana" />
+            </span>
+            FUNAVS
+          </div>
+          <p class="text-body-md site-footer__desc">
+            Fundación Alianza Vida Sana: sanamos con amor, servimos con fe y cuidamos con
+            propósito. Intermediamos el acceso a servicios de salud humana y veterinaria.
+          </p>
+        </div>
+        <div>
+          <p class="site-footer__heading">Navegación</p>
+          <nav class="site-footer__links">
+            <a href="/">Inicio</a>
+            <a href="/nosotros">Nosotros</a>
+            <a href="/servicios-salud-humana">Salud Humana</a>
+            <a href="/servicios-veterinaria">Veterinaria</a>
+            <a href="/legal">Legal</a>
+            <a href="/contacto">Contacto</a>
+          </nav>
+        </div>
+        <div>
+          <p class="site-footer__heading">Contacto</p>
+          <div class="site-footer__links">
+            <a href="mailto:fundacionalianzavidasana@gmail.com">
+              <span class="icon" aria-hidden="true">mail</span>
+              fundacionalianzavidasana@gmail.com
+            </a>
+            <a href="https://wa.me/573019580079" target="_blank" rel="noopener">
+              <span class="icon" aria-hidden="true">chat</span>
+              (+57) 301 9580079
+            </a>
+            <a href="https://www.fundacionalianzavidasana.com" target="_blank" rel="noopener">
+              <span class="icon" aria-hidden="true">language</span>
+              www.fundacionalianzavidasana.com
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        © {new Date().getFullYear()} Fundación Alianza Vida Sana (FUNAVS). Todos los derechos reservados.
+      </div>
+    </footer>
+
+    <script>
+      const toggle = document.getElementById("menu-toggle");
+      const mobileNav = document.getElementById("mobile-nav");
+
+      toggle?.addEventListener("click", () => {
+        const isOpen = mobileNav?.classList.toggle("is-open");
+        toggle.setAttribute("aria-expanded", String(Boolean(isOpen)));
+      });
+    </script>
+  </body>
+</html>
